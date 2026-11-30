@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:approval_portal_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+
+app:
+  cors:
+    allowed-origin: http://localhost:5173
+  jwt:
+    secret: test_only_non_production_jwt_secret_key_32_bytes_minimum
+    expiration-ms: 3600000
+  storage:
+    upload-dir: ./target/test-uploads
+    max-file-size-bytes: 2097152

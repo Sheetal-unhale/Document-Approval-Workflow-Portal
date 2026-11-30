@@ -1,0 +1,67 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: document-approval-portal
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:approval_portal}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: ${MAX_UPLOAD_FILE_SIZE:10MB}
+      max-request-size: ${MAX_UPLOAD_REQUEST_SIZE:12MB}
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./storage/uploads}
+    max-file-size-bytes: ${MAX_UPLOAD_SIZE_BYTES:10485760}
+  seed:
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+    admin-full-name: ${ADMIN_FULL_NAME:System Administrator}
+    demo-approvers-password: ${DEMO_APPROVERS_INITIAL_PASSWORD:}
+    invoice-reviewer-password: ${INVOICE_REVIEWER_PASSWORD:${DEMO_APPROVERS_INITIAL_PASSWORD:}}
+    invoice-manager-password: ${INVOICE_MANAGER_PASSWORD:${DEMO_APPROVERS_INITIAL_PASSWORD:}}
+    purchase-reviewer-password: ${PURCHASE_REVIEWER_PASSWORD:${DEMO_APPROVERS_INITIAL_PASSWORD:}}
+    purchase-manager-password: ${PURCHASE_MANAGER_PASSWORD:${DEMO_APPROVERS_INITIAL_PASSWORD:}}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: optional:file:.env[.properties]
