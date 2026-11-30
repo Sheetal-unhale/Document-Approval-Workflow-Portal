@@ -364,3 +364,4 @@ When the backend is running locally (`SERVER_PORT=8080`):
 3. **`HttpOnly` Cookie Flags**: `AuthController` currently emits cookies with `HttpOnly` + `SameSite=Lax` without `Secure=true` so plain `http://localhost` development works. Production HTTPS deployments should enable `Secure=true`.
 4. **Local Disk File Storage**: Attachments reside on the local filesystem (`UPLOAD_DIR`); multi-instance production deployments should migrate `FileStorageService` to S3 / Google Cloud Storage.
 5. **UI Test Boundary**: Automated frontend tests (`Vitest`) verify React UI flows against mocked Axios APIs (plus direct Axios interceptor tests) while end-to-end backend/SQL flows are verified via Spring `MockMvc` against H2 and PostgreSQL 18.3; a live headless browser E2E suite (such as Playwright) is not configured yet.
+"# Document-Approval-Workflow-Portal" 
